@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#05020d">
+<meta name="color-scheme" content="dark">
+<meta name="format-detection" content="telephone=no">
+<meta name="robots" content="noindex, nofollow">
+<title>Una Navidad entre mariposas</title>
+<!-- Tipografías: si no hay internet se usan las serif elegantes del propio teléfono -->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=Great+Vibes&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<canvas id="cine" aria-hidden="true"></canvas>
+
+<!-- Pantalla inicial -->
+<main id="inicio">
+  <svg class="emblema" viewBox="-520 -20 1040 550" aria-hidden="true">
+    <defs>
+      <linearGradient id="filo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe6b0"/><stop offset=".45" stop-color="#c79bff"/><stop offset="1" stop-color="#7b52e8"/></linearGradient>
+      <radialGradient id="velo" cx="0" cy=".5" r="1"><stop offset="0" stop-color="#8f5cff" stop-opacity=".34"/><stop offset="1" stop-color="#8f5cff" stop-opacity=".03"/></radialGradient>
+      <g id="media" fill="url(#velo)" stroke="url(#filo)" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M14,250 C60,168 150,58 300,26 C385,10 468,14 492,50 C500,72 480,92 478,112 C474,134 456,146 452,166 C446,186 428,194 418,212 C396,242 332,268 250,273 C160,277 70,268 14,250 Z"/>
+        <path d="M14,254 C90,262 200,266 296,284 C350,294 392,312 404,340 C398,354 410,368 402,386 C390,396 392,410 376,416 C362,420 356,424 348,432 C342,452 356,474 362,504 C330,500 306,470 296,438 C274,446 262,430 246,432 C196,420 150,402 100,352 C60,312 30,282 14,254 Z"/>
+        <g fill="none" stroke-width="2.6" opacity=".85">
+          <path d="M14,250 Q160,120 330,52 M14,250 Q190,140 420,60 M14,250 Q210,170 452,112 M14,250 Q210,200 424,176 M14,250 Q190,226 372,232 M14,254 Q170,280 372,330 M14,254 Q160,300 366,392 M14,254 Q140,320 322,428 M14,254 Q110,310 220,410"/>
+          <path d="M250,150 c26,-34 66,-10 48,18 c-14,20 -40,4 -28,-10 M340,110 c22,-28 54,-8 40,16 c-12,16 -34,2 -22,-10 M236,340 c24,-28 58,-6 44,18 c-12,18 -36,4 -26,-10"/>
+          <circle cx="196" cy="206" r="13"/><circle cx="196" cy="206" r="4" fill="#ffe6b0"/><circle cx="318" cy="368" r="11"/><circle cx="318" cy="368" r="3.4" fill="#ffe6b0"/>
+        </g>
+      </g>
+    </defs>
+    <g class="ala der"><use href="#media"/></g>
+    <g transform="scale(-1,1)"><g class="ala izq"><use href="#media"/></g></g>
+    <path d="M0,206 C9,206 9,226 6,238 C11,262 8,300 6,322 C8,350 4,382 0,396 C-4,382 -8,350 -6,322 C-8,300 -11,262 -6,238 C-9,226 -9,206 0,206 Z M2,208 C10,170 30,150 52,138 M-2,208 C-10,170 -30,150 -52,138" fill="#2a1158" stroke="url(#filo)" stroke-width="4" stroke-linecap="round"/>
+  </svg>
+  <h1>Una pequeña sorpresa para ti...</h1>
+  <button id="comenzar" type="button"><span>Comenzar</span></button>
+</main>
+
+<!-- Mensaje personal dentro de la esfera -->
+<section id="mensaje">
+  <svg class="orla" viewBox="0 0 320 34" aria-hidden="true"><path d="M4,17 H112 C130,17 132,4 144,6 C156,8 150,24 140,20 M316,17 H208 C190,17 188,4 176,6 C164,8 170,24 180,20 M160,8 C166,14 166,20 160,27 C154,20 154,14 160,8 Z"/></svg>
+  <p id="carta"></p>
+  <svg class="orla abajo" viewBox="0 0 320 34" aria-hidden="true"><path d="M4,17 H112 C130,17 132,4 144,6 C156,8 150,24 140,20 M316,17 H208 C190,17 188,4 176,6 C164,8 170,24 180,20 M160,8 C166,14 166,20 160,27 C154,20 154,14 160,8 Z"/></svg>
+</section>
+
+<!-- Mensaje final -->
+<section id="final" aria-live="polite"></section>
+
+<!-- Controles discretos -->
+<div id="sonido">
+  <input id="volumen" type="range" min="0" max="100" value="85" aria-label="Volumen">
+  <button id="mudo" type="button" aria-label="Silenciar" aria-pressed="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.4L12 18.6V5.4L7.4 9.5H4z"/><path class="onda" d="M15 9.2c1.6 1.6 1.6 4 0 5.6M17.6 6.8c3 3 3 7.4 0 10.4"/><path class="tacha" d="M15.4 9.6l5 5M20.4 9.6l-5 5"/></svg>
+  </button>
+</div>
+<button id="otra" type="button" tabindex="-1">Volver a verla</button>
+
+<noscript><p class="aviso">Para ver esta sorpresa, abre el archivo en Chrome o Safari.</p></noscript>
+<!-- La versión de un solo archivo guarda aquí la canción -->
+<script id="musica-incrustada" type="text/plain"></script>
+<script src="script.js"></script>
+</body>
+</html>
